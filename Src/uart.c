@@ -177,3 +177,37 @@ void KM_UART6_Out_String(char str[])
         UART6_OutChar((unsigned char)str[i]);
     }
 }
+
+
+/*
+ * Enables the receive interrupt for USART2.
+ * USART2 uses IRQ number 38 in the NVIC.
+ */
+void UART2_RX_IT_Init(void)
+{
+    USART2_CR1 |= (1u << 5);
+
+    NVIC_ISER1 = (1u << 6);
+}
+
+
+/*
+ * Called when USART2 receives a byte.
+ * Stores the received data and sets the receive flag.
+ */
+void USART2_IRQHandler(void)
+{
+    uint32_t status = USART2_SR;
+
+    if (status & (1u << 5))
+    {
+        ch2 = (unsigned char)(USART2_DR & 0xFFu);
+
+        uart2_rx_flag = 1;
+    }
+    else if (status & (1u << 3))
+    {
+        /* Clear overrun after reading the status register */
+        (void)USART2_DR;
+    }
+}
