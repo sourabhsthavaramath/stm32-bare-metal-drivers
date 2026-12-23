@@ -126,6 +126,8 @@ void KM_GPIO_Pin_Mode(int port, int pin, int mode)
 /**
  * @brief Set or reset a GPIO pin using the BSRR register.
  */
+/* Set or clear the selected GPIO pin */
+
 void KM_GPIO_Write_Pin(int port, int pin, int data)
 {
     const uintptr_t base = port_base(port);
@@ -135,15 +137,13 @@ void KM_GPIO_Write_Pin(int port, int pin, int data)
         return;
     }
 
-    if (data)
+    if (data == 0)
     {
-        /* Set the selected GPIO pin */
-        GPIO_BSRR(base) = (1u << pin);
+        GPIO_ODR(base) &= ~(1u << pin);
     }
     else
     {
-        /* Reset the selected GPIO pin */
-        GPIO_BSRR(base) = (1u << (pin + 16));
+        GPIO_ODR(base) |= (1u << pin);
     }
 }
 
@@ -176,6 +176,8 @@ int KM_GPIO_Read_Pin(int port, int pin)
  * @brief Toggle the selected GPIO output pin.
  * @note  Concurrent toggles require synchronization.
  */
+/* Toggle the selected GPIO pin */
+
 void KM_GPIO_Toggle(int port, int pin)
 {
     const uintptr_t base = port_base(port);
@@ -185,11 +187,7 @@ void KM_GPIO_Toggle(int port, int pin)
         return;
     }
 
-    /* Read the existing output state */
-    const int was_low = (GPIO_ODR(base) & (1u << pin)) == 0u;
-
-    /* Write the opposite output state */
-    KM_GPIO_Write_Pin(port, pin, was_low);
+    GPIO_ODR(base) ^= (1u << pin);
 }
 
 /*==========================================================
