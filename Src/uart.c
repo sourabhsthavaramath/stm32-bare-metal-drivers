@@ -211,3 +211,36 @@ void USART2_IRQHandler(void)
         (void)USART2_DR;
     }
 }
+
+/*
+ * Enables the receive interrupt for USART6.
+ * USART6 uses IRQ number 71 in the NVIC.
+ */
+void UART6_RX_IT_Init(void)
+{
+    USART6_CR1 |= (1u << 5);
+
+    NVIC_ISER2 = (1u << 7);
+}
+
+
+/*
+ * Reads the received byte from USART6
+ * and sets the receive flag.
+ */
+void USART6_IRQHandler(void)
+{
+    uint32_t status = USART6_SR;
+
+    if (status & (1u << 5))
+    {
+        ch6 = (unsigned char)(USART6_DR & 0xFFu);
+
+        uart6_rx_flag = 1;
+    }
+    else if (status & (1u << 3))
+    {
+        /* Clear overrun flag */
+        (void)USART6_DR;
+    }
+}
