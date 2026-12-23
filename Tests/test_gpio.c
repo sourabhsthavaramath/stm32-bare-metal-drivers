@@ -46,13 +46,15 @@ static void test_gpio_mode(void)
 
 static void test_gpio_write(void)
 {
+    GPIO_ODR(GPIOB_BASEADDR) = 0u;
+
     KM_GPIO_Write_Pin(PORTB, 13, 1);
 
-    assert(GPIO_BSRR(GPIOB_BASEADDR) == (1u << 13));
+    assert((GPIO_ODR(GPIOB_BASEADDR) & (1u << 13)) != 0u);
 
     KM_GPIO_Write_Pin(PORTB, 13, 0);
 
-    assert(GPIO_BSRR(GPIOB_BASEADDR) == (1u << 29));
+    assert((GPIO_ODR(GPIOB_BASEADDR) & (1u << 13)) == 0u);
 
     printf("GPIO write test passed\n");
 }
@@ -73,17 +75,15 @@ static void test_gpio_read(void)
 
 static void test_gpio_toggle(void)
 {
-    GPIO_ODR(GPIOB_BASEADDR) = (1u << 13);
-
-    KM_GPIO_Toggle(PORTB, 13);
-
-    assert(GPIO_BSRR(GPIOB_BASEADDR) == (1u << 29));
-
     GPIO_ODR(GPIOB_BASEADDR) = 0u;
 
     KM_GPIO_Toggle(PORTB, 13);
 
-    assert(GPIO_BSRR(GPIOB_BASEADDR) == (1u << 13));
+    assert((GPIO_ODR(GPIOB_BASEADDR) & (1u << 13)) != 0u);
+
+    KM_GPIO_Toggle(PORTB, 13);
+
+    assert((GPIO_ODR(GPIOB_BASEADDR) & (1u << 13)) == 0u);
 
     printf("GPIO toggle test passed\n");
 }
