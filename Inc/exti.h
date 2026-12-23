@@ -1,6 +1,6 @@
 /*
  * exti.h
- * External interrupt configuration for STM32F401RBT6
+ * External interrupt configuration
  * Author: Sourabh B Sthavaramath
  */
 
@@ -14,11 +14,14 @@
 #define UP_SW    8
 #define DN_SW    9
 
-/* Configure falling-edge interrupts for PC8 and PC9 */
+/* Switch interrupt flags */
+
+extern volatile uint8_t up_flag;
+extern volatile uint8_t dw_flag;
+
+/* Function declarations */
 
 void KM_Switches_Init_IT(void);
-
-/* Shared interrupt handler for EXTI lines 5 to 9 */
 
 void EXTI9_5_IRQHandler(void);
 
