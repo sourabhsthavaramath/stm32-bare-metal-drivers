@@ -1,0 +1,37 @@
+
+# Keil build directories
+Objects/
+Listings/
+Debug/
+Release/
+
+# Compiler-generated files
+*.o
+*.obj
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+*.d
+*.dep
+
+# Keil user-specific settings
+*.uvguix.*
+*.uvoptx
+*.bak
+
+# Temporary files
+*.tmp
+*.log
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
