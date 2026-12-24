@@ -78,6 +78,13 @@ The PWM example demonstrates four duty cycle levels: 0%, 25%, 50% and 90%.
 
 Compile one example at a time, as each contains its own `main()` function.
 
+## Documentation
+
+- [Hardware Connections](Docs/Hardware_Connections.md)
+- [Driver API Reference](Docs/Driver_API.md)
+
+
+
 ## References
 
 - STM32F401 Reference Manual (RM0368)
